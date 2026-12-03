@@ -12,7 +12,7 @@ For a local checkout or plugin development:
 
 ```bash
 git clone https://github.com/addyosmani/agent-skills.git
-devin plugins install ./agent-skills
+devin plugins install --local ./agent-skills
 ```
 
 Verify the installation:

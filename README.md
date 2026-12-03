@@ -106,7 +106,7 @@ For a local checkout:
 
 ```bash
 git clone https://github.com/addyosmani/agent-skills.git
-devin plugins install ./agent-skills
+devin plugins install --local ./agent-skills
 ```
 
 Skills and lifecycle wrappers are namespaced, for example `/agent-skills:spec-driven-development` and `/agent-skills:spec`. See [docs/devin-cli-setup.md](docs/devin-cli-setup.md).
