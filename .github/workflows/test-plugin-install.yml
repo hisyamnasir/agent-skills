@@ -28,6 +28,12 @@ jobs:
       - name: Validate manifest versions
         run: node scripts/validate-versions.js
 
+      - name: Validate Devin plugin manifest
+        run: node scripts/validate-devin-plugin.js
+
+      - name: Test Devin plugin validator
+        run: node --test scripts/validate-devin-plugin-test.js
+
       - name: Test manifest version validator
         run: node --test scripts/validate-versions-test.js
 
@@ -74,6 +80,12 @@ jobs:
 
       - name: Validate commands across all tool directories
         run: node scripts/validate-commands.js
+
+      - name: Check generated Devin command skills
+        run: node scripts/sync-devin-commands.js --check
+
+      - name: Test Devin command sync
+        run: node --test scripts/sync-devin-commands-test.js
 
       - name: Parse TOML command files
         shell: python3 {0}
@@ -129,6 +141,8 @@ jobs:
           node --test
           scripts/lib/skill-lint-test.js
           scripts/validate-versions-test.js
+          scripts/validate-devin-plugin-test.js
+          scripts/sync-devin-commands-test.js
           scripts/run-evals-test.js
           scripts/validate-reference-links-test.js
           scripts/sync-shared-references-test.js
@@ -144,6 +158,9 @@ jobs:
       - name: Validate manifest versions
         run: node scripts/validate-versions.js
 
+      - name: Validate Devin plugin manifest
+        run: node scripts/validate-devin-plugin.js
+
       - name: Validate references/ links in skills
         run: node scripts/validate-reference-links.js
 
@@ -152,6 +169,9 @@ jobs:
 
       - name: Validate commands across all tool directories
         run: node scripts/validate-commands.js
+
+      - name: Check generated Devin command skills
+        run: node scripts/sync-devin-commands.js --check
 
       - name: Validate spec/plan/todo artifact paths
         run: node scripts/validate-artifact-paths.js

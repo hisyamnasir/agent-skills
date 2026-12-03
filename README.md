@@ -94,6 +94,26 @@ claude --plugin-dir /path/to/agent-skills
 </details>
 
 <details>
+<summary><b>Devin CLI</b></summary>
+
+Install as a native Devin plugin:
+
+```bash
+devin plugins install addyosmani/agent-skills
+```
+
+For a local checkout:
+
+```bash
+git clone https://github.com/addyosmani/agent-skills.git
+devin plugins install ./agent-skills
+```
+
+Skills and lifecycle wrappers are namespaced, for example `/agent-skills:spec-driven-development` and `/agent-skills:spec`. See [docs/devin-cli-setup.md](docs/devin-cli-setup.md).
+
+</details>
+
+<details>
 <summary><b>Cursor</b></summary>
 
 Put workflow skills under `.cursor/skills/` (sync from `agent-skills/skills/`) and short policies in `.cursor/rules/*.mdc` — do not paste full skills into rules. Both directories live in your project; this repo does not ship a `.cursor/` folder. See [docs/cursor-setup.md](docs/cursor-setup.md).
@@ -354,6 +374,7 @@ The portable core stays in shared directories. Host-specific paths are native di
 | Shared workflow core | `skills/` (26 skills) | Portable `SKILL.md` workflows used by every integration |
 | Shared review material | `agents/` (5 personas), `references/` (7 checklists) | Specialist reviewers and pack-level checklists carried by whole-repo installs |
 | Claude Code adapter | `.claude/commands/` (10 commands), `.claude-plugin/`, `hooks/` | Slash-command wrappers, marketplace metadata, and lifecycle hooks |
+| Devin CLI adapter | `.devin-plugin/`, `devin/commands/` (10 generated wrappers) | Native plugin metadata and user-triggered lifecycle command skills |
 | Gemini CLI adapter | `.gemini/commands/` (10 commands) | Gemini-native TOML command wrappers |
 | Antigravity CLI adapter | `commands/` (10 commands), `plugin.json` | Legacy TOML wrappers and the root plugin manifest; see the [known wrapper limitation](docs/antigravity-setup.md#lifecycle-workflows-and-command-compatibility) |
 | Codex adapter | `.codex-plugin/`, `.agents/plugins/` | Codex plugin metadata and marketplace registration; Codex consumes `skills/` directly |

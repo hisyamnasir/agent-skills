@@ -43,9 +43,10 @@ const ARTIFACT_ALLOWLIST = new Set([
 // skipped, not failed: this validator checks path consistency, not presence.
 //
 // The command bodies exist once per host surface (validate-commands.js checks
-// that the three sets stay in step on descriptions, but their prompt bodies
-// are allowed to differ), so a producer or consumer can drift on one surface
-// while the Claude Code copy stays correct. Every surface is guarded here.
+// that the manually maintained sets stay in step on descriptions, but their
+// prompt bodies are allowed to differ), so a producer or consumer can drift on
+// one surface while the Claude Code copy stays correct. Every surface is
+// guarded here, including the generated Devin adapters.
 const GUARDED_FILES = [
   // Claude Code commands
   '.claude/commands/spec.md',
@@ -59,6 +60,10 @@ const GUARDED_FILES = [
   'commands/spec.toml',
   'commands/planning.toml',
   'commands/build.toml',
+  // Generated Devin command skills
+  'devin/commands/spec/SKILL.md',
+  'devin/commands/plan/SKILL.md',
+  'devin/commands/build/SKILL.md',
   // Skills the commands invoke
   'skills/spec-driven-development/SKILL.md',
   'skills/planning-and-task-breakdown/SKILL.md',

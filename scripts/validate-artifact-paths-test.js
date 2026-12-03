@@ -165,7 +165,7 @@ test('fails when a root TOML consumer drifts away from the producers', () => {
   assert.match(result.stdout, /planning\/plan\.md/);
 });
 
-test('passes when all three command surfaces agree on the canonical paths', () => {
+test('passes when every command surface agrees on the canonical paths', () => {
   const root = makeSandbox();
   for (const dir of ['.claude/commands', '.gemini/commands', 'commands']) {
     const ext = dir === '.claude/commands' ? 'md' : 'toml';
@@ -174,11 +174,25 @@ test('passes when all three command surfaces agree on the canonical paths', () =
     writeFile(root, `${dir}/${planStem}.${ext}`, 'Save to `tasks/plan.md` and `tasks/todo.md`.\n');
     writeFile(root, `${dir}/build.${ext}`, 'Require `SPEC.md` or `docs/SPEC.md`, and `tasks/plan.md`.\n');
   }
+  for (const stem of ['spec', 'plan', 'build']) {
+    writeFile(root, `devin/commands/${stem}/SKILL.md`, 'Require `SPEC.md` or `docs/SPEC.md`, and `tasks/plan.md` plus `tasks/todo.md`.\n');
+  }
 
   const result = run(root);
 
   assert.equal(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /9 files checked — 0 error\(s\) — PASSED/);
+  assert.match(result.stdout, /12 files checked — 0 error\(s\) — PASSED/);
+});
+
+test('fails when a generated Devin command drifts from the canonical paths', () => {
+  const root = makeSandbox();
+  writeFile(root, 'devin/commands/plan/SKILL.md', 'Save the plan to `planning/plan.md`.\n');
+
+  const result = run(root);
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stdout, /devin\/commands\/plan\/SKILL\.md/);
+  assert.match(result.stdout, /planning\/plan\.md/);
 });
 
 test('guards the Copilot setup doc, whose prompt-file aliases name the artifacts', () => {
