@@ -54,9 +54,28 @@ function namespaceCommandReferences(body) {
 
 function replaceRequired(body, from, to) {
   if (!body.includes(from)) {
-    throw new Error(`ship command no longer contains expected Claude-specific text: ${from.slice(0, 80)}`);
+    throw new Error(`command no longer contains expected Claude-specific text: ${from.slice(0, 80)}`);
   }
   return body.replace(from, to);
+}
+
+function adaptAuditBody(body, stem) {
+  const persona = stem === 'a11y' ? 'accessibility-auditor' : 'web-performance-auditor';
+  const output = stem === 'a11y'
+    ? 'a WCAG scorecard, a ranked list of findings by severity, positive observations, and remediation guidance with code examples.'
+    : 'a scorecard (only populated with sourced values), a ranked list of findings, positive observations, and proactive recommendations.';
+
+  let adapted = replaceRequired(
+    body,
+    `Spawn the \`${persona}\` subagent. Pass it explicitly:`,
+    `In Devin CLI and Devin Desktop, spawn the \`agent-skills:${persona}\` plugin subagent. In cloud Devin sessions, where plugin subagents do not currently load, apply the persona instructions from \`agents/${persona}.md\` inline instead. Pass the audit context explicitly:`,
+  );
+  adapted = replaceRequired(
+    adapted,
+    `The subagent returns ${output}`,
+    `The audit produces ${output}`,
+  );
+  return adapted;
 }
 
 function adaptShipBody(body) {
@@ -105,6 +124,7 @@ function renderDevinSkill(sourcePath) {
   const stem = path.basename(sourcePath, '.md');
   let body = namespaceCommandReferences(sourceBody);
   if (stem === 'ship') body = adaptShipBody(body);
+  if (stem === 'a11y' || stem === 'webperf') body = adaptAuditBody(body, stem);
 
   return `---\nname: ${stem}\ndescription: ${JSON.stringify(frontmatter.description)}\ntriggers:\n  - user\n---\n\n<!-- Generated from the Claude command source for ${stem} by scripts/sync-devin-commands.js. Do not edit directly. -->\n${body.replace(/^\r?\n/, '')}`;
 }

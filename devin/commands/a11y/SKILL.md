@@ -21,14 +21,14 @@ Invoke the agent-skills:accessibility-engineering skill.
 
 ## Run the audit
 
-Spawn the `accessibility-auditor` subagent. Pass it explicitly:
+In Devin CLI and Devin Desktop, spawn the `agent-skills:accessibility-auditor` plugin subagent. In cloud Devin sessions, where plugin subagents do not currently load, apply the persona instructions from `agents/accessibility-auditor.md` inline instead. Pass the audit context explicitly:
 
 - The files, components, or diff under review
 - Any artifact paths (axe-core JSON, pa11y JSON, audit script output)
 - The target URL or component when known
 - A note on which mode you expect (Quick or Deep), so the agent surfaces missing inputs if Deep was intended
 
-The subagent returns a WCAG scorecard, a ranked list of findings by severity, positive observations, and remediation guidance with code examples.
+The audit produces a WCAG scorecard, a ranked list of findings by severity, positive observations, and remediation guidance with code examples.
 
 ## Output
 
