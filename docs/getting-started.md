@@ -124,7 +124,7 @@ Load an agent definition when you need specialized review. For example, ask your
 
 ## Using Commands
 
-The `.claude/commands/` directory contains slash commands for Claude Code:
+The `.claude/commands/` directory contains slash commands for Claude Code. Devin CLI exposes generated equivalents from `devin/commands/` under the `/agent-skills:` namespace; see [devin-cli-setup.md](devin-cli-setup.md).
 
 | Command | Skill Invoked |
 |---------|---------------|

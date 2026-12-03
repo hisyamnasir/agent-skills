@@ -6,6 +6,7 @@ const { readFileSync } = require("node:fs");
 
 const manifestPaths = [
   "plugin.json",
+  ".devin-plugin/plugin.json",
   ".codex-plugin/plugin.json",
   ".claude-plugin/plugin.json",
   ".claude-plugin/marketplace.json",

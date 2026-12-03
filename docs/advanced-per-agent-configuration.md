@@ -31,6 +31,10 @@ Claude Code reads `name` and `description` for discovery. Custom commands and sk
 
 These are Claude Code conventions. Keep the shared, published `SKILL.md` limited to spec fields; apply these runtime controls in your own local command or skill copies instead.
 
+## Devin CLI
+
+Devin plugins load ordinary skills from the shared `skills/` directory. Lifecycle slash commands are separate adapter skills generated into `devin/commands/` by `scripts/sync-devin-commands.js`; those generated files may use Devin-specific frontmatter such as `triggers` because they are not the portable shared skills. Do not copy those vendor fields back into `skills/<name>/SKILL.md`.
+
 ## Gemini CLI and Antigravity
 
 Gemini CLI and Antigravity discover skills the same way: they match `name` and `description`, then load the full skill on demand. Runtime orchestration lives in a separate resource, not in the skill frontmatter.
